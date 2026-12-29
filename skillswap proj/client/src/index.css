@@ -1,0 +1,39 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/gabarito';
+@import '@fontsource-variable/onest';
+
+/* Blue always means "can teach", orange always means "wants to learn". */
+@theme {
+  --font-sans: 'Onest Variable', system-ui, sans-serif;
+  --font-display: 'Gabarito Variable', system-ui, sans-serif;
+  --color-ink: #14172b;
+  --color-soft: #5a5f78;
+  --color-line: #e1e4ef;
+  --color-teach: #2443e8;
+  --color-teach-dark: #1a31b4;
+  --color-teach-tint: #e9edff;
+  --color-learn: #ff8a3d;
+  --color-learn-dark: #9c4207;
+  --color-learn-tint: #ffeee0;
+}
+
+@layer base {
+  body { @apply bg-white font-sans text-ink antialiased; }
+  h1, h2, h3 { @apply font-display text-balance; }
+  button, a, input, select, textarea { @apply outline-offset-2 focus-visible:outline-2 focus-visible:outline-teach; }
+  button:not(:disabled) { cursor: pointer; }
+}
+
+@layer components {
+  .btn { @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-5 font-semibold transition-colors disabled:opacity-50; }
+  .btn-main { @apply bg-teach text-white hover:bg-teach-dark; }
+  .btn-line { @apply border border-line bg-white hover:border-ink; }
+  .btn-learn { @apply bg-learn text-ink hover:bg-[#ff9d5c]; }
+  .field { @apply min-h-11 w-full rounded-xl border border-line bg-white px-4 py-2.5 text-base placeholder:text-soft/70 focus:border-teach; }
+  .label { @apply mb-1.5 block text-sm font-semibold; }
+  .wrap { @apply mx-auto w-full max-w-6xl px-4 sm:px-6; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
